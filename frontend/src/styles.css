@@ -413,23 +413,6 @@ tbody tr:hover {
   background: #fff0e6;
   color: #934415;
 }
-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 16px;
-  color: var(--muted);
-  font-size: 0.8rem;
-}
-footer span:first-child {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-footer svg {
-  width: 14px;
-  height: 14px;
-}
 #custom {
   display: flex;
   gap: 14px;
@@ -570,11 +553,6 @@ dialog dd {
   }
   .insight h3 {
     margin-top: 14px;
-  }
-  footer {
-    align-items: flex-start;
-    gap: 10px;
-    flex-wrap: wrap;
   }
 }
 

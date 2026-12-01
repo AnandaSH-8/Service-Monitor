@@ -162,17 +162,6 @@ export default function Dashboard({ data }) {
             />
           </>
         )}
-        <footer>
-          <span>
-            <i>
-              <Icon name="database" />
-            </i>
-            service-usage.json
-          </span>
-          <span>
-            {dateLabel(data.start)} – {dateLabel(data.end, true)} · {data.rows.length} distinct records
-          </span>
-        </footer>
       </main>
     </>
   );
