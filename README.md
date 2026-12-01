@@ -2,7 +2,7 @@
 
 A morning dashboard for an operations lead reviewing the October 1–30, 2026 usage snapshot. The opening view shows traffic, weighted error rate, and total cost. Reliability watch flags **search**. Its error rate rose from **0.84%** on October 17–23 to **2.70%** on October 24–30, when 42,156 of 1,564,182 requests failed. Choose **Inspect search** to see its daily error trend.
 
-## Run
+## Run with one command
 
 With Node.js 22.12 or later and npm installed, run this command from the repository root.
 
@@ -10,7 +10,9 @@ With Node.js 22.12 or later and npm installed, run this command from the reposit
 npm start
 ```
 
-The first run installs the locked dependencies and then uses concurrently to launch Vite on port 3000 and Express on port 3001. Open [the dashboard](http://127.0.0.1:3000). Vite proxies `/api` to Express. Set `PORT` to change the backend port. Press Ctrl+C to stop both processes. Later starts reuse installed dependencies. The app reads the supplied JSON locally and requires no credentials.
+On a fresh checkout, `npm start` installs the locked dependencies automatically. It uses `concurrently` to start the Vite frontend and Express API together in the same terminal. Open [the dashboard](http://127.0.0.1:3000).
+
+Press `Ctrl+C` to stop both processes. Later starts reuse the installed dependencies. Vite forwards `/api` requests to Express on port 3001 by default. Set `PORT` to change the backend port.
 
 ## Explore the data
 
@@ -47,9 +49,5 @@ Full-period checks give **44,817,354 requests**, **168,255 errors**, and **$16,8
 `GET /api/usage` returns the distinct rows, duplicate count, issue list, and available date bounds. The tiny snapshot fits comfortably in one response, so service and date filtering happen locally without another request.
 
 After the first start, run `npm test` for the test suite or `npm run build` for a production build.
-
-## One thing I would change
-
-I would ask the data producer to include a stable service ID with each observation. That would let the dashboard attribute records with inconsistent display names and validate expected daily coverage before showing a reliability comparison.
 
 The dataset comes from the [take-home brief](https://hiring.safeai.global/datasets/service-usage.json).
