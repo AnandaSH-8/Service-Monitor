@@ -18,12 +18,13 @@ export function createApp() {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const port = Number(process.env.PORT ?? 3001);
-  createApp().listen(port, '127.0.0.1', function (error) {
+  const host = process.env.HOST ?? '127.0.0.1';
+  createApp().listen(port, host, function (error) {
     if (error) {
       console.error('Could not start Service Monitor:', error.message);
       process.exitCode = 1;
       return;
     }
-    console.log('Service Monitor is ready at http://127.0.0.1:' + this.address().port);
+    console.log('Service Monitor is listening on ' + host + ':' + this.address().port);
   });
 }
