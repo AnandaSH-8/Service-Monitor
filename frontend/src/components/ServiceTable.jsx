@@ -39,13 +39,19 @@ export default function ServiceTable({ rows, from, to, search, setSearch, inspec
         <table>
           <thead>
             <tr>
-              {['Service', 'Requests', 'Errors', 'Error rate', 'Net cost', 'Daily error rate'].map(
-                (h) => (
-                  <th key={h} scope="col">
-                    {h}
-                  </th>
-                ),
-              )}
+              {[
+                'Service',
+                'Requests',
+                'Errors',
+                'Error rate',
+                'Total cost',
+                'Average daily p95 latency',
+                'Daily error rate',
+              ].map((h) => (
+                <th key={h} scope="col">
+                  {h}
+                </th>
+              ))}
             </tr>
           </thead>
           <tbody>
@@ -68,7 +74,12 @@ export default function ServiceTable({ rows, from, to, search, setSearch, inspec
                       {pct(row.rate)}
                     </span>
                   </td>
-                  <td>{usd.format(row.cost)}</td>
+                  <td>{row.cost === null ? 'N/A' : usd.format(row.cost)}</td>
+                  <td>
+                    {row.averageDailyP95 === null
+                      ? 'N/A'
+                      : format.format(Math.round(row.averageDailyP95)) + ' ms'}
+                  </td>
                   <td>
                     <Sparkline points={daily(row.records, from, to)} metric="rate" color={color} />
                   </td>

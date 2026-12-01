@@ -7,12 +7,12 @@ export function Summary({ summary, points, hasRows }) {
   const values = {
     requests: compact.format(summary.requests),
     rate: pct(summary.rate),
-    cost: usd.format(summary.cost),
+    cost: summary.cost === null ? 'N/A' : usd.format(summary.cost),
   };
   const details = {
     requests: points.filter((p) => p.requests !== null).length + ' days with data',
     rate: format.format(summary.errors) + ' total errors',
-    cost: 'USD · signed costs',
+    cost: 'USD · excludes flagged costs',
   };
   return (
     <section className="kpis grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4" aria-label="Period totals">

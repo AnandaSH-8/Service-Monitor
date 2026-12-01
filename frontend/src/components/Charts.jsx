@@ -56,7 +56,7 @@ export function Trend({ points, metric, setMetric, subtitle }) {
           <select value={metric} onChange={(event) => setMetric(event.target.value)}>
             <option value="requests">Requests</option>
             <option value="rate">Error rate</option>
-            <option value="cost">Net cost</option>
+            <option value="cost">Total cost</option>
           </select>
         </label>
       </div>

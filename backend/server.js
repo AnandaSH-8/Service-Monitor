@@ -17,7 +17,7 @@ export function createApp() {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const port = Number(process.env.PORT ?? 3000);
+  const port = Number(process.env.PORT ?? 3001);
   createApp().listen(port, '127.0.0.1', function (error) {
     if (error) {
       console.error('Could not start Service Monitor:', error.message);

@@ -8,8 +8,11 @@ function run(command, args) {
 }
 
 // A fresh checkout needs only npm start. Later launches reuse the installed packages.
-if (!existsSync('node_modules/vite/bin/vite.js') || !existsSync('node_modules/express/package.json')) {
+if (
+  !existsSync('node_modules/vite/bin/vite.js') ||
+  !existsSync('node_modules/concurrently/package.json') ||
+  !existsSync('node_modules/express/package.json')
+) {
   run('npm', ['ci', '--include=dev', '--no-audit', '--no-fund']);
 }
-run(process.execPath, ['node_modules/vite/bin/vite.js', 'build']);
-run(process.execPath, ['backend/server.js']);
+run('npm', ['run', 'dev']);

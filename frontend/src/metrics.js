@@ -8,12 +8,28 @@ export function totals(rows) {
   let requests = 0,
     errors = 0,
     cents = 0;
+  let costs = 0,
+    latencyTotal = 0,
+    latencies = 0;
   for (const row of rows) {
     requests += row.requests;
     errors += row.errors;
-    cents += Math.round(row.cost_usd * 100);
+    if (Number.isFinite(row.cost_usd) && row.cost_usd >= 0) {
+      cents += Math.round(row.cost_usd * 100);
+      costs++;
+    }
+    if (Number.isFinite(row.p95_ms) && row.p95_ms >= 0) {
+      latencyTotal += row.p95_ms;
+      latencies++;
+    }
   }
-  return { requests, errors, rate: requests ? (100 * errors) / requests : null, cost: cents / 100 };
+  return {
+    requests,
+    errors,
+    rate: requests ? (100 * errors) / requests : null,
+    cost: costs ? cents / 100 : null,
+    averageDailyP95: latencies ? latencyTotal / latencies : null,
+  };
 }
 
 export function daily(rows, from, to) {

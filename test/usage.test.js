@@ -25,8 +25,31 @@ test('keeps missing latency, negative costs, and weighted totals', () => {
   assert.equal(result.requests, 44817354);
   assert.equal(result.errors, 168255);
   assert.equal(result.rate, (100 * 168255) / 44817354);
-  assert.equal(result.cost, 16730);
+  assert.equal(result.cost, 16860.28);
   assert.equal(totals([]).rate, null);
+});
+
+test('averages observed latency only and weights error rates by request volume', () => {
+  const a = { requests: 1, errors: 1, p95_ms: null, cost_usd: -130.28 };
+  const b = { requests: 99, errors: 0, p95_ms: 120, cost_usd: 5 };
+  assert.equal(totals([a, b]).averageDailyP95, 120);
+  assert.equal(totals([a]).averageDailyP95, null);
+  assert.equal(totals([a]).cost, null);
+  assert.equal(totals([a, b]).rate, 1);
+  assert.equal(totals([{ ...a, requests: 0, errors: 0 }]).rate, null);
+});
+
+test('rejects invalid dates, missing traffic and impossible counts', () => {
+  const sample = raw[0];
+  const result = prepareUsage([
+    { ...sample, date: '2026-02-30' },
+    { ...sample, requests: null },
+    { ...sample, errors: sample.requests + 1 },
+    { ...sample, requests: 0, errors: 0 },
+  ]);
+  assert.equal(result.rows.length, 1);
+  assert.equal(result.issues.filter((i) => i.kind === 'invalid-row').length, 3);
+  assert.ok(result.issues.some((i) => i.kind === 'zero-requests'));
 });
 
 test('missing service days appear as gaps and do not qualify for weekly comparisons', () => {

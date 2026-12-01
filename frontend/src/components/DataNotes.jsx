@@ -19,8 +19,7 @@ export default function DataNotes({ data }) {
           </button>
         </div>
         <p>
-          {data.rows.length + data.duplicateCount} source rows · {data.rows.length} distinct records
-          after deduplication.
+          {data.sourceCount} source rows · {data.rows.length} distinct records after deduplication.
         </p>
         <dl>
           <dt>Exact duplicate</dt>
@@ -37,12 +36,13 @@ export default function DataNotes({ data }) {
           <dt>Missing latency</dt>
           <dd>
             Two observations lack p95 latency. The API preserves null and retains their requests, errors,
-            and cost.
+            and cost. Average daily p95 latency excludes missing observations and displays N/A when none
+            are available.
           </dd>
           <dt>Negative cost</dt>
           <dd>
-            Search reported −$130.28 on October 9. Net cost includes the signed amount. The source gives
-            no reason for it.
+            Search reported −$130.28 on October 9. This suspicious amount is excluded from cost totals
+            pending confirmation.
           </dd>
           <dt>Reliability comparisons</dt>
           <dd>

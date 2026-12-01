@@ -11,7 +11,7 @@ export const services = {
 export const metricInfo = {
   requests: ['Total requests', 'traffic', '#6d4ed5', '#efebfc'],
   rate: ['Error rate', 'pulse', '#bb632e', '#fff0e4'],
-  cost: ['Net cost', 'cost', '#328366', '#e5f4eb'],
+  cost: ['Total cost', 'cost', '#328366', '#e5f4eb'],
 };
 export const format = new Intl.NumberFormat('en-US');
 export const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 2 });
