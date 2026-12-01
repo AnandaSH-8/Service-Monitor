@@ -56,6 +56,6 @@ The dataset comes from the [take-home brief](https://hiring.safeai.global/datase
 
 1. In Render, create a **Web Service** from this repository on `main`. Leave the root directory blank. Select Node, set the build command to `npm ci --omit=dev`, and set the start command to `node backend/server.js`.
 2. Add the Render environment variable `HOST=0.0.0.0` and set the health check path to `/api/usage`. Deploy the service. Express reads the port assigned by Render.
-3. Open the Render service URL followed by `/api/usage`. Confirm the JSON includes `"sourceCount":241`, then copy the service's HTTPS origin.
-4. In Vercel, import the same repository and keep the repository root as the project directory. Set `RENDER_API_ORIGIN` to the HTTPS origin from step 3 for Production and Preview. The checked-in `vercel.mjs` configures the Vite build, publishes `dist/`, and forwards `/api/usage` to Render.
-5. Deploy and open the Vercel URL. The full-period cost should be **$16,860.28**. To verify routing independently, open `/api/usage` on the Vercel domain and compare its JSON with the Render response. Redeploy Vercel after changing the API origin.
+3. Check the [deployed usage API](https://service-monitor-hghl.onrender.com/api/usage). Its JSON response should include `"sourceCount":241`.
+4. In Vercel, import the same repository and keep the repository root as the project directory. The checked-in `vercel.mjs` builds the frontend, publishes `dist/`, and forwards `/api/usage` to the deployed Render service by default. To use a different backend, set `RENDER_API_ORIGIN` to its HTTPS origin in the relevant Vercel environment.
+5. Deploy and open the Vercel URL. The full-period cost should be **$16,860.28**. Open `/api/usage` on the Vercel domain to verify the rewrite. Redeploy after changing the API origin.
